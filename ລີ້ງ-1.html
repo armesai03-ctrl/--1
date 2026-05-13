@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <title>Barcode Generator</title>
+    <style>
+        /* ດຶງ Font ມາຈາກ Google */
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Barcode+39&display=swap');
+
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        .box { border: 1px solid #ccc; padding: 20px; display: inline-block; border-radius: 10px; }
+        
+        /* ສ່ວນສະແດງບາໂຄດ */
+        #barcode-output {
+            font-family: "Libre Barcode 39", system-ui;
+            font-size: 70px;
+            margin: 20px 0;
+            min-height: 80px;
+        }
+        input { padding: 10px; width: 250px; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h3>ສ້າງບາໂຄດ (Libre Barcode 39)</h3>
+        <input type="text" id="userInput" placeholder="ພິມຕົວເລກຢູ່ນີ້..." onkeyup="updateBarcode()">
+        
+        <div id="barcode-output"></div>
+        <div id="text-label" style="font-weight: bold;"></div>
+    </div>
+
+    <script>
+        function updateBarcode() {
+            // ດຶງ Element ຕ່າງໆອອກມາ
+            const inputEl = document.getElementById('userInput');
+            const outputEl = document.getElementById('barcode-output');
+            const labelEl = document.getElementById('text-label');
+
+            // ກວດສອບວ່າ Element ມີຢູ່ແທ້ຫຼືບໍ່ ເພື່ອປ້ອງກັນ Error ບັນທັດທີ່ທ່ານເຈິ
+            if (!inputEl || !outputEl || !labelEl) return;
+
+            const val = inputEl.value.trim();
+
+            if (val === "") {
+                outputEl.textContent = "";
+                labelEl.textContent = "";
+            } else {
+                // ໃສ່ * ປິດຫົວທ້າຍສະເໝີ
+                outputEl.textContent = "" + val + "";
+                labelEl.textContent = val;
+            }
+        }
+    </script>
+
+</body>
+</html>
